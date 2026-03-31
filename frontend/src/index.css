@@ -1,0 +1,527 @@
+/* Import Google Fonts for elegant typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Core Variables */
+  --primary-color: #7b4c3b; /* Premium Walnut/Rose Gold */
+  --secondary-color: #dcb394; /* Soft blush sand */
+  --accent-color: #9e644a; /* Earthy copper */
+  --bg-color: #fcfbf9; /* Warm off-white, super clean */
+  
+  /* Text */
+  --text-dark: #2a221f;
+  --text-light: #6a5a54;
+  --text-muted: #8c7e78;
+  
+  /* Shadows */
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 40px rgba(123, 76, 59, 0.1);
+  --shadow-glow: 0 8px 24px rgba(123, 76, 59, 0.2);
+
+  /* Borders & Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --border-color: #f0ebe4;
+  
+  /* System */
+  --success-color: #2e7d32;
+  --danger-color: #d32f2f;
+  --info-color: #1976d2;
+  --warning-color: #f57c00;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* =====================================
+Global Reset & Defaults
+===================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================
+Keyframes & Animations
+===================================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Animation Classes */
+.animate-enter {
+  animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-enter-delay {
+  opacity: 0;
+  animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* =====================================
+Typography
+===================================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 2rem;
+  color: var(--text-dark);
+  margin-top: 1.5rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* =====================================
+Header / Navbar (Glassmorphism)
+===================================== */
+.navbar {
+  /* Using glassmorphism for a modern sticky header */
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--primary-color) !important;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  margin-left: 15px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--primary-color) !important;
+}
+
+/* Underline animation on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--primary-color);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  border: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  background: #ffffff;
+  padding: 10px;
+  animation: fadeInScale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.dropdown-item {
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-color);
+  color: var(--primary-color);
+  transform: translateX(4px);
+}
+
+/* =====================================
+Product Cards
+===================================== */
+.product-card {
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  background: white;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  height: 100%;
+  opacity: 0;
+  animation: fadeInUp 0.7s forwards;
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.product-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #fdfdfd;
+  aspect-ratio: 4/3;
+  width: 100%;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  padding: 0;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08); /* Sophisticated subtle zoom */
+}
+
+.stock-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(4px);
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 20px;
+  color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-body {
+  padding: 1.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-grow: 1;
+}
+
+.product-title {
+  color: var(--text-dark);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  min-height: 2.8em;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+.product-brand {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.product-rating {
+  font-size: 0.9rem;
+  color: #f39c12;
+  margin-bottom: auto; /* Pushes price to bottom */
+}
+
+.product-price {
+  color: var(--primary-color);
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  margin-top: 1rem;
+}
+
+/* =====================================
+Buttons
+===================================== */
+.btn {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  letter-spacing: 0.5px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) !important; /* Force override bootstrap */
+}
+
+.btn-primary, .view-btn, .btn-dark, .btn-info, .btn-success {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%) !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:hover, .btn-primary:active, .view-btn:hover, .btn-dark:hover, .btn-info:hover, .btn-success:hover {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #b37355 100%) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(123, 76, 59, 0.3);
+  color: white !important;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger-color) 0%, #ef5350 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 24px rgba(211, 47, 47, 0.2);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #ef5350 0%, #e53935 100%) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(211, 47, 47, 0.3);
+}
+
+.btn-light {
+    background-color: white !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-dark) !important;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-light:hover {
+    background-color: var(--bg-color) !important;
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+Layout & Utilities
+===================================== */
+main {
+  min-height: 80vh;
+  padding-top: 30px;
+  padding-bottom: 60px;
+}
+
+.page-content-wrapper {
+  animation: fadeInScale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* =====================================
+Forms & Inputs
+===================================== */
+.form-control, .form-select {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  padding: 12px 18px;
+  font-family: 'Inter', sans-serif;
+  background-color: white;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(123, 76, 59, 0.15);
+  transform: translateY(-1px);
+}
+
+label {
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+/* Custom Search Box */
+input[type="text"].form-control[placeholder*="Search"] {
+    border-radius: var(--radius-lg);
+    padding-left: 24px;
+    height: 54px;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid transparent;
+}
+
+input[type="text"].form-control[placeholder*="Search"]:focus {
+    border-color: var(--primary-color);
+    background: #fff;
+    box-shadow: 0 10px 40px rgba(123, 76, 59, 0.12);
+}
+
+/* =====================================
+Alerts & Feedback
+===================================== */
+.alert {
+  border-radius: var(--radius-sm);
+  border: none;
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 1.5rem;
+  font-weight: 500;
+}
+
+.alert-info { background-color: #e3f2fd; color: #0d47a1; }
+.alert-danger { background-color: #ffebee; color: #b71c1c; }
+.alert-success { background-color: #e8f5e9; color: #1b5e20; }
+
+/* =====================================
+Review & List Items
+===================================== */
+.review-item, .list-group-item {
+  border: none !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 1.5rem 1rem !important;
+  background: white;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.list-group-item {
+  border-radius: var(--radius-sm) !important;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid transparent !important;
+}
+
+.list-group-item:hover {
+  background-color: var(--bg-color);
+  transform: translateX(4px);
+  border-left: 4px solid var(--primary-color) !important;
+}
+
+.list-group {
+  gap: 8px; /* Give some space around floating items */
+}
+
+/* =====================================
+Toastify Customization
+===================================== */
+.Toastify__toast {
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-lg) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  padding: 16px !important;
+}
+
+/* =====================================
+Leaflet Map Styles
+===================================== */
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 2px solid white;
+}
+
+/* Stagger animations for rows */
+.row > div:nth-child(1) .product-card { animation-delay: 0.1s; }
+.row > div:nth-child(2) .product-card { animation-delay: 0.2s; }
+.row > div:nth-child(3) .product-card { animation-delay: 0.3s; }
+.row > div:nth-child(4) .product-card { animation-delay: 0.4s; }
+.row > div:nth-child(5) .product-card { animation-delay: 0.5s; }
+.row > div:nth-child(6) .product-card { animation-delay: 0.6s; }
+.row > div:nth-child(7) .product-card { animation-delay: 0.7s; }
+.row > div:nth-child(8) .product-card { animation-delay: 0.8s; }
+
+/* Custom Overrides for Cards globally */
+.card {
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  padding: 1.5rem;
+}
+
+/* Table overrides to look more elegant */
+.table {
+  background-color: white;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.table thead th {
+  background-color: var(--bg-color) !important;
+  color: var(--text-dark);
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+  padding: 1rem;
+}
+
+.table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: var(--bg-color);
+}
